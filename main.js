@@ -6,6 +6,7 @@ import { Renderer } from './gfx/render.js';
 import { ShaderProgram } from './gfx/shader.js';
 import { dr } from './gfx/draw.js';
 import { buttonList } from './tools/buttons.js';
+import { txt } from './gfx/objects/text.js';
 
 //const canvas = document.getElementById("glcanvas");
 const canvNew = new canvasContainer();
@@ -56,7 +57,7 @@ function drawRect(x, y, w, h, color) {
 
 function drawScore() {
   const size = 8;
-  const label = ['S', 'C', 'O', 'R', 'E', ':', ' '];
+  const label = txt.SCORE;
   const digits = label.concat($gme.score.toString().split(""));
   const distanceFromTop = 10;
 
@@ -73,8 +74,7 @@ function drawDialog() {
   const h = 250;
   const boxColor = [1,1,1,1];
   const buttonColor = [1,0,0,1];
-  const label = ['G', 'A', 'M', 'E', ' ', 'O', 'V', 'E', 'R'];
-  const OK = ['O', 'K'];
+  const label = txt.GAME_OVER;
 
   const edge = 40;
 
@@ -102,8 +102,8 @@ function drawDialog() {
     drawDigit(xInner, y + 65 + 4, digitSize , digit, [1,0,0,1]);
   });
 
-  OK.forEach((digit, i) => {
-    const offset = (OK.length - i) * (digitSize * 4);
+  txt.OK.forEach((digit, i) => {
+    const offset = (txt.OK.length - i) * (digitSize * 4);
     const xInner = x + widthOffset + (w/10) + (digitSize * 4) - offset;
     drawDigit(xInner, y + heightOffset + 4, digitSize , digit);
   });
